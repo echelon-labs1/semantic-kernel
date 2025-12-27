@@ -31,14 +31,14 @@ jobs:
       - name: Test with pytest
         run: cd python && poetry run pytest -q --junitxml=pytest-${{ matrix.os }}-${{ matrix.python-version }}.xml  --cov=semantic_kernel --cov-report=term-missing:skip-covered ./tests/unit | tee python-coverage-${{ matrix.os }}-${{ matrix.python-version }}.txt
       - name: Upload coverage
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: python-coverage-${{ matrix.os }}-${{ matrix.python-version }}.txt
           path: python/python-coverage-${{ matrix.os }}-${{ matrix.python-version }}.txt
           overwrite: true
           retention-days: 1  
       - name: Upload pytest.xml
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: pytest-${{ matrix.os }}-${{ matrix.python-version }}.xml
           path: python/pytest-${{ matrix.os }}-${{ matrix.python-version }}.xml
