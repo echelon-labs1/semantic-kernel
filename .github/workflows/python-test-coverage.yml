@@ -26,7 +26,7 @@ jobs:
           check-name: 'Python Unit Tests (${{ matrix.python-version}}, ${{ matrix.os }})'
           repo-token: ${{ secrets.GH_ACTIONS_PR_WRITE }}
           wait-interval: 10
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - name: Download coverage
         uses: dawidd6/action-download-artifact@v3
         with:
